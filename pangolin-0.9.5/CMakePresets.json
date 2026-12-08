@@ -1,5 +1,6 @@
 {
     "version": 8,
+    "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
     "configurePresets": [
         {
             "name": "base",
@@ -31,17 +32,6 @@
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
             }
-        },
-        {
-            "name": "linux-arm64-build",
-            "displayName": "GCC 9.4.0 aarch64-linux-gnu",
-            "description": "Using compilers: C = /usr/bin/aarch64-linux-gnu-gcc, CXX = /usr/bin/aarch64-linux-gnu-g++",
-            "inherits": "base",
-            "cacheVariables": {
-                "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
-                "CMAKE_C_COMPILER": "/usr/bin/aarch64-linux-gnu-gcc",
-                "CMAKE_CXX_COMPILER": "/usr/bin/aarch64-linux-gnu-g++"
-            }
         }
     ],
     "buildPresets": [
@@ -54,6 +44,38 @@
             "name": "native-release",
             "configurePreset": "native-release",
             "configuration": "Release"
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "native-debug",
+            "displayName": "Native / Debug",
+            "description": "Configure and build the native debug preset",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "native-debug"
+                },
+                {
+                    "type": "build",
+                    "name": "native-debug"
+                }
+            ]
+        },
+        {
+            "name": "native-release",
+            "displayName": "Native / Release",
+            "description": "Configure and build the native release preset",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "native-release"
+                },
+                {
+                    "type": "build",
+                    "name": "native-release"
+                }
+            ]
         }
     ]
 }
