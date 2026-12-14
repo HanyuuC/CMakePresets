@@ -50,14 +50,11 @@ Android 预设的公共参数：
 | 变量 | 取值 |
 | --- | --- |
 | `toolchainFile` | `$env{ANDROID_NDK}/build/cmake/android.toolchain.cmake` |
-| `CMAKE_MAKE_PROGRAM` | `$env{ANDROID_HOME}/cmake/4.1.0/bin/ninja.exe` |
 | `ANDROID_ABI` | `arm64-v8a` |
 | `ANDROID_PLATFORM` | `android-30` |
 | `ANDROID_STL` | `c++_shared` |
 
-`ANDROID_NDK` 、`ANDROID_HOME` 取自环境变量，需在配置前设置：
-- `ANDROID_NDK` 指向 NDK 根目录，提供 toolchain 文件；
-- `ANDROID_HOME` 指向 SDK 根目录，提供 Ninja 4.1.0。
+`ANDROID_NDK` 取自环境变量，指向 NDK 根目录，需在配置前设置。构建使用 Ninja，需要 `ninja` 在 PATH 中。
 
 ## 构建与安装
 
@@ -74,7 +71,6 @@ cmake --workflow --preset native-release
 
 # Android 构建
 export ANDROID_NDK=/path/to/ndk
-export ANDROID_HOME=/path/to/sdk
 cmake --preset android-arm64-release
 cmake --build --preset android-arm64-release
 ```
