@@ -18,8 +18,7 @@
         {
             "name": "native",
             "hidden": true,
-            "inherits": "base",
-            "installDir": "${sourceDir}/out/install/native"
+            "inherits": "base"
         },
         {
             "name": "native-debug",
