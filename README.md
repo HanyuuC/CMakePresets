@@ -8,7 +8,7 @@
 - `<库名>/CMakePresets.json`：该库预设的源文件，所有修改在此进行；
 - `third_party/<库源码目录>/CMakePresets.json`：源文件的副本，CMake 构建时读取。
 
-每个库在本仓库有一个对应目录存放预设源文件，副本放在该库在 `third_party` 中的 CMake 源目录下，即 CMake 实际读取预设的位置。两侧目录名以实际目录为准。
+每个库在本仓库有一个对应目录存放预设源文件；由于 CMake 只读取与顶层 `CMakeLists.txt` 同目录的 `CMakePresets.json`，另拷贝一份构建所需的副本到库的构建目录下。源文件集中在本仓库统一维护，修改后复制到副本，副本不单独编辑。
 
 `<库名>/CMakePresets.json` 由模板复制后按库调整，结构与模板一致，差异体现在库特有 cacheVariables 与安装目录。模板文件不参与构建。
 
