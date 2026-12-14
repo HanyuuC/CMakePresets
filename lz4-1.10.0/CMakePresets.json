@@ -16,10 +16,16 @@
             }
         },
         {
+            "name": "native",
+            "hidden": true,
+            "inherits": "base",
+            "installDir": "${sourceDir}/out/install/native"
+        },
+        {
             "name": "native-debug",
             "displayName": "Native / Debug",
             "description": "Host default generator; platform and architecture match the host",
-            "inherits": "base",
+            "inherits": "native",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Debug"
             }
@@ -28,7 +34,7 @@
             "name": "native-release",
             "displayName": "Native / Release",
             "description": "Host default generator; platform and architecture match the host",
-            "inherits": "base",
+            "inherits": "native",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
             }

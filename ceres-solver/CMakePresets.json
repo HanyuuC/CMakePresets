@@ -6,7 +6,6 @@
             "name": "base",
             "hidden": true,
             "binaryDir": "${sourceDir}/out/build/${presetName}",
-            "installDir": "${sourceDir}/out/install/${presetName}",
             "cacheVariables": {
                 "CMAKE_POSITION_INDEPENDENT_CODE": "ON",
                 "CMAKE_DEBUG_POSTFIX": "d",
@@ -19,10 +18,16 @@
             }
         },
         {
+            "name": "native",
+            "hidden": true,
+            "inherits": "base",
+            "installDir": "${sourceDir}/out/install/native"
+        },
+        {
             "name": "native-debug",
             "displayName": "Native / Debug",
             "description": "Host default generator; platform and architecture match the host",
-            "inherits": "base",
+            "inherits": "native",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Debug"
             }
@@ -31,7 +36,7 @@
             "name": "native-release",
             "displayName": "Native / Release",
             "description": "Host default generator; platform and architecture match the host",
-            "inherits": "base",
+            "inherits": "native",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
             }
@@ -42,12 +47,13 @@
             "description": "Android arm64 交叉编译；需要 ANDROID_NDK 环境变量",
             "inherits": "base",
             "generator": "Ninja",
+            "installDir": "${sourceDir}/out/install/android-arm64",
             "toolchainFile": "$env{ANDROID_NDK}/build/cmake/android.toolchain.cmake",
             "cacheVariables": {
                 "ANDROID_ABI": "arm64-v8a",
-                "ANDROID_PLATFORM": "android-26",
+                "ANDROID_PLATFORM": "android-30",
                 "ANDROID_STL": "c++_shared",
-                "CMAKE_MAKE_PROGRAM": "$env{ANDROID_SDK}/cmake/4.1.0/bin/ninja.exe"
+                "CMAKE_MAKE_PROGRAM": "$env{ANDROID_HOME}/cmake/4.1.0/bin/ninja.exe"
             }
         },
         {
