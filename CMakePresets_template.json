@@ -54,8 +54,8 @@
         },
         {
             "name": "android-arm64-debug",
-            "displayName": "<lib_name> Android arm64 / Debug",
-            "description": "<lib_name> Android arm64 变体，以 RelWithDebInfo 构建",
+            "displayName": "Android arm64 / Debug",
+            "description": "Android arm64 变体，以 RelWithDebInfo 构建",
             "inherits": "android-arm64",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "RelWithDebInfo"
@@ -63,8 +63,8 @@
         },
         {
             "name": "android-arm64-release",
-            "displayName": "<lib_name> Android arm64 / Release",
-            "description": "<lib_name> Android arm64 变体，以 Release 构建",
+            "displayName": "Android arm64 / Release",
+            "description": "Android arm64 变体，以 Release 构建",
             "inherits": "android-arm64",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
@@ -124,7 +124,7 @@
         },
         {
             "name": "android-arm64-debug",
-            "displayName": "<lib_name> Android arm64 / Debug：配置并构建",
+            "displayName": "Android arm64 / Debug：配置并构建",
             "steps": [
                 {
                     "type": "configure",
@@ -138,7 +138,7 @@
         },
         {
             "name": "android-arm64-release",
-            "displayName": "<lib_name> Android arm64 / Release：配置并构建",
+            "displayName": "Android arm64 / Release：配置并构建",
             "steps": [
                 {
                     "type": "configure",

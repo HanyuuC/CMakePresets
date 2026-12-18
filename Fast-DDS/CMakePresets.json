@@ -1,0 +1,158 @@
+{
+    "version": 8,
+    "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "binaryDir": "${sourceDir}/out/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_POSITION_INDEPENDENT_CODE": "ON",
+                "CMAKE_DEBUG_POSTFIX": "d",
+                "CMAKE_RELEASE_POSTFIX": "",
+                "CMAKE_RELWITHDEBINFO_POSTFIX": "rd",
+                "CMAKE_MINSIZEREL_POSTFIX": "ms",
+                "BUILD_SHARED_LIBS": "ON",
+                "THIRDPARTY": "ON",
+                "THIRDPARTY_UPDATE": "OFF",
+                "COMPILE_EXAMPLES": "OFF",
+                "BUILD_TESTING": "OFF"
+            }
+        },
+        {
+            "name": "native",
+            "hidden": true,
+            "inherits": "base"
+        },
+        {
+            "name": "native-debug",
+            "displayName": "Native / Debug",
+            "description": "Host default generator; platform and architecture match the host",
+            "inherits": "native",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "native-release",
+            "displayName": "Native / Release",
+            "description": "Host default generator; platform and architecture match the host",
+            "inherits": "native",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "android-arm64",
+            "hidden": true,
+            "description": "Android arm64 交叉编译；需要 ANDROID_NDK 环境变量",
+            "inherits": "base",
+            "generator": "Ninja",
+            "installDir": "${sourceDir}/out/install/android-arm64",
+            "toolchainFile": "$env{ANDROID_NDK}/build/cmake/android.toolchain.cmake",
+            "cacheVariables": {
+                "ANDROID_ABI": "arm64-v8a",
+                "ANDROID_PLATFORM": "android-30",
+                "ANDROID_STL": "c++_shared"
+            }
+        },
+        {
+            "name": "android-arm64-debug",
+            "displayName": "Android arm64 / Debug",
+            "description": "Android arm64 变体，以 RelWithDebInfo 构建",
+            "inherits": "android-arm64",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        },
+        {
+            "name": "android-arm64-release",
+            "displayName": "Android arm64 / Release",
+            "description": "Android arm64 变体，以 Release 构建",
+            "inherits": "android-arm64",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "native-debug",
+            "configurePreset": "native-debug",
+            "configuration": "Debug"
+        },
+        {
+            "name": "native-release",
+            "configurePreset": "native-release",
+            "configuration": "Release"
+        },
+        {
+            "name": "android-arm64-debug",
+            "configurePreset": "android-arm64-debug"
+        },
+        {
+            "name": "android-arm64-release",
+            "configurePreset": "android-arm64-release"
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "native-debug",
+            "displayName": "Native / Debug",
+            "description": "Configure and build the native debug preset",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "native-debug"
+                },
+                {
+                    "type": "build",
+                    "name": "native-debug"
+                }
+            ]
+        },
+        {
+            "name": "native-release",
+            "displayName": "Native / Release",
+            "description": "Configure and build the native release preset",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "native-release"
+                },
+                {
+                    "type": "build",
+                    "name": "native-release"
+                }
+            ]
+        },
+        {
+            "name": "android-arm64-debug",
+            "displayName": "Android arm64 / Debug：配置并构建",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "android-arm64-debug"
+                },
+                {
+                    "type": "build",
+                    "name": "android-arm64-debug"
+                }
+            ]
+        },
+        {
+            "name": "android-arm64-release",
+            "displayName": "Android arm64 / Release：配置并构建",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "android-arm64-release"
+                },
+                {
+                    "type": "build",
+                    "name": "android-arm64-release"
+                }
+            ]
+        }
+    ]
+}

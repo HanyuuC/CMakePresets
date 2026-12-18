@@ -1,12 +1,12 @@
 # CMakePresets 预设集
 
-本仓库维护 `third_party` 各第三方库的 CMake 预设，统一预设名称、构建类型后缀、安装目录与 Android 交叉编译参数，使各库可以用同名预设配置与构建。
+本仓库维护各第三方库的 CMake 预设，统一预设名称、构建类型后缀、安装目录与 Android 交叉编译参数，使各库可以用同名预设配置与构建。
 
 ## 文件组织
 
-- `CMakePresets_template.json`：预设模板，`displayName` 保留 `<lib_name>` 占位符；用于为各库提供统一的框架，各库可基于模板进行特有的修改；
+- `CMakePresets_template.json`：预设模板；用于为各库提供统一的框架，各库可基于模板进行特有的修改；
 - `<库名>/CMakePresets.json`：该库预设的源文件，所有修改在此进行；
-- `third_party/<库源码目录>/CMakePresets.json`：源文件的副本，CMake 构建时读取。
+- `<third_party>/<库源码目录>/CMakePresets.json`：源文件的副本，CMake 构建时读取。
 
 每个库在本仓库有一个对应目录存放预设源文件；由于 CMake 只读取与顶层 `CMakeLists.txt` 同目录的 `CMakePresets.json`，另拷贝一份构建所需的副本到库的构建目录下。源文件集中在本仓库统一维护，修改后复制到副本，副本不单独编辑。
 
@@ -80,7 +80,7 @@ cmake --build --preset android-arm64-release
 ## CMakePresets维护流程
 
 1. 在本仓库 `<库名>/CMakePresets.json` 中修改预设。
-2. 将修改后的文件复制到该库在 `third_party` 中的 CMake 源目录。
-3. 副本内容与源文件保持一致，不在 `third_party` 目录内直接修改，后续同步会覆盖。
+2. 将修改后的文件复制到该库在 `<third_party>` 中的 CMake 源目录。
+3. 副本内容与源文件保持一致，不在 `<third_party>` 目录内直接修改，后续同步会覆盖。
 
-新增库时，复制 `CMakePresets_template.json` 为 `<库名>/CMakePresets.json`，替换 `displayName` 中的 `<lib_name>`，补充库特有 cacheVariables 或者进行其他特有的调整，再复制到 `third_party` 中对应库目录。模板的 `native` 预设带 `installDir`，库需要安装到系统目录时删除该字段。
+新增库时，复制 `CMakePresets_template.json` 为 `<库名>/CMakePresets.json`，补充库特有 cacheVariables 或者进行其他特有的调整，再复制到 `<third_party>` 中对应库目录。模板的 `native` 预设带 `installDir`，库需要安装到系统目录时删除该字段。
