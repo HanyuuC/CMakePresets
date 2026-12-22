@@ -22,7 +22,10 @@
         {
             "name": "native",
             "hidden": true,
-            "inherits": "base"
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_CXX_FLAGS": "-Wno-error=conversion"
+            }
         },
         {
             "name": "native-debug",
