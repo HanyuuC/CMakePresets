@@ -23,7 +23,7 @@ set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "fastddsgen ${PROJECT_VERSION}")
 set(CPACK_PACKAGE_DESCRIPTION "fastddsgen ${PROJECT_VERSION} IDL code generator")
 set(CPACK_PACKAGE_DIRECTORY "${CMAKE_CURRENT_LIST_DIR}/out")
 
-# 运行依赖 JDK 17；也可改为 openjdk-17-jdk
-set(CPACK_DEBIAN_PACKAGE_DEPENDS "temurin-17-jdk")
+# 运行依赖 Java 17；仅运行 jar 使用 JRE headless
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "openjdk-17-jre-headless")
 
 include(CPack)
