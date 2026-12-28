@@ -3,6 +3,10 @@ out/
 install/
 .vscode/
 
+bin/
+
+*.jar
+
 _CPack_Packages/
 *.deb
 

@@ -28,7 +28,7 @@ set(CPACK_PACKAGE_DIRECTORY "${CMAKE_CURRENT_LIST_DIR}/out/")
 
 # 依赖：由 dpkg-shlibdeps 扫描 ELF 自动生成带版本下界的库依赖，再合并手工声明的非 ELF 依赖
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
-set(CPACK_DEBIAN_PACKAGE_DEPENDS "python3")  # 手工声明：fastdds CLI 脚本需要
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "python3, python3-psutil")  # 手工声明：fastdds CLI 脚本需要
 
 # 各工程构建目录按本文件位置解析，避免依赖仓库绝对路径
 get_filename_component(LIBS_CPP_DIR "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
