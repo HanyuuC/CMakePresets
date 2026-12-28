@@ -6,7 +6,7 @@
 
 - `CMakePresets_template.json`：预设模板；用于为各库提供统一的框架，各库可基于模板进行特有的修改；
 - `<库名>/CMakePresets.json`：该库预设的源文件，所有修改在此进行；
-- `<third_party>/<库源码目录>/CMakePresets.json`：源文件的副本，CMake 构建时读取。
+- `<third_party>/<库源码目录>/CMakePresets.json`：源文件的副本，CMake 构建时读取。`<third_party>` 为 `third_party`或`third_party_withgit`
 
 每个库在本仓库有一个对应目录存放预设源文件；由于 CMake 只读取与顶层 `CMakeLists.txt` 同目录的 `CMakePresets.json`，另拷贝一份构建所需的副本到库的构建目录下。源文件集中在本仓库统一维护，修改后复制到副本，副本不单独编辑。
 

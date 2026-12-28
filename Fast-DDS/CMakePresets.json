@@ -14,6 +14,7 @@
                 "CMAKE_MINSIZEREL_POSTFIX": "ms",
                 "BUILD_SHARED_LIBS": "ON",
                 "THIRDPARTY": "ON",
+                "THIRDPARTY_fastcdr": "FORCE",
                 "THIRDPARTY_UPDATE": "OFF",
                 "COMPILE_EXAMPLES": "OFF",
                 "BUILD_TESTING": "OFF"
@@ -44,6 +45,13 @@
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
             }
+        },
+        {
+            "name": "linux-pack",
+            "displayName": "Linux / Package",
+            "description": "Release build for packaging; install prefix /usr/local",
+            "inherits": "native-release",
+            "installDir": "/usr/local"
         },
         {
             "name": "android-arm64",
@@ -90,6 +98,11 @@
             "configuration": "Release"
         },
         {
+            "name": "linux-pack",
+            "configurePreset": "linux-pack",
+            "configuration": "Release"
+        },
+        {
             "name": "android-arm64-debug",
             "configurePreset": "android-arm64-debug"
         },
@@ -126,6 +139,21 @@
                 {
                     "type": "build",
                     "name": "native-release"
+                }
+            ]
+        },
+        {
+            "name": "linux-pack",
+            "displayName": "Linux / Package",
+            "description": "Configure and build the linux packaging preset",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "linux-pack"
+                },
+                {
+                    "type": "build",
+                    "name": "linux-pack"
                 }
             ]
         },
