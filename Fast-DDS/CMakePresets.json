@@ -49,9 +49,9 @@
         {
             "name": "linux-pack",
             "displayName": "Linux / Package",
-            "description": "Release build for packaging; install prefix /usr/local",
+            "description": "Release build for packaging; install prefix /opt/fastdds-3.6.2",
             "inherits": "native-release",
-            "installDir": "/usr/local"
+            "installDir": "/opt/fastdds-3.6.2"
         },
         {
             "name": "android-arm64",
