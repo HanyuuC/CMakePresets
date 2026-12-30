@@ -3,4 +3,7 @@ set -e
 
 if [ "$1" = "configure" ]; then
     ldconfig
+    printf '%s\n' "Fast DDS 3.6.2 is installed to /opt/fastdds-3.6.2/"
+    printf '%s\n' "Runtime library path is registered in /etc/ld.so.conf.d/fastdds.conf; ldconfig has been run."
+    printf '%s\n' "For CMake projects, configure with -DCMAKE_PREFIX_PATH=/opt/fastdds-3.6.2/"
 fi

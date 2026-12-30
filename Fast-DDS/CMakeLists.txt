@@ -9,6 +9,7 @@
 # 产物位于 out/ 目录
 
 cmake_minimum_required(VERSION 3.25)
+
 # 打包工程名用 fastdds_pack 与 Fast-DDS 工程区分
 project(fastdds_pack VERSION 3.6.2 LANGUAGES NONE)
 
@@ -49,7 +50,7 @@ get_filename_component(LIBS_CPP_DIR "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
 # 最后一项为打包工程自身，用于执行其 install() 规则（安装 /etc/ld.so.conf.d/fastdds.conf）
 set(CPACK_INSTALL_CMAKE_PROJECTS
   "${LIBS_CPP_DIR}/third_party_withgit/Fast-DDS/out/build/linux-pack;fastdds;ALL;/"
-  "${LIBS_CPP_DIR}/third_party/memory-0.7-3/build;FOONATHAN_MEMORY;ALL;/"  # 工程名为大写
+  "${LIBS_CPP_DIR}/third_party/foonathan_memory-0.7-3/out/build/linux-pack;FOONATHAN_MEMORY;ALL;/"  # 工程名为大写
   "${CMAKE_CURRENT_BINARY_DIR};fastdds_pack;ALL;/"
 )
 

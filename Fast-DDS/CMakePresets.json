@@ -51,7 +51,10 @@
             "displayName": "Linux / Package",
             "description": "Release build for packaging; install prefix /opt/fastdds-3.6.2",
             "inherits": "native-release",
-            "installDir": "/opt/fastdds-3.6.2"
+            "installDir": "/opt/fastdds-3.6.2",
+            "cacheVariables": {
+                "foonathan_memory_ROOT": "/opt/fastdds-3.6.2"
+            }
         },
         {
             "name": "android-arm64",
